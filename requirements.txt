@@ -1,0 +1,13 @@
+pip install pyvenv
+pyvenv create .venv
+
+to activate .venv/scripts/avtivate
+to deactivate
+
+libraries
+
+flask
+opencv
+ultralytics
+pyserial
+

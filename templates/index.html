@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fall Detection</title>
+</head>
+<body>
+    <h1>Upload Video for Fall Detection</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="video" accept="video/*" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <p>{{ message }}</p>
+
+    {% if video_url %}
+        <h2>Processed Video:</h2>
+        <video width="640" height="360" controls>
+            <source src="{{ video_url }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    {% endif %}
+
+    <h2>OR Use Live Camera</h2>
+    <button onclick="startCamera()">Start Camera</button>
+    <button onclick="stopCamera()">Stop Camera</button>
+
+    <div id="camera-container" style="margin-top:10px; display:none;">
+        <img id="camera-feed" width="640" height="360">
+    </div>
+
+    <script>
+        function startCamera() {
+            fetch("/start_camera"); // notify backend
+            document.getElementById("camera-feed").src = "/camera_feed";
+            document.getElementById("camera-container").style.display = "block";
+        }
+
+        function stopCamera() {
+            fetch("/stop_camera"); // notify backend
+            document.getElementById("camera-feed").src = ""; // stop stream
+            document.getElementById("camera-container").style.display = "none";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.venv/
+test_videos/
+__pycache__/
+*.pyc
+.DS_Store
+static/uploads/
+static/detected/
